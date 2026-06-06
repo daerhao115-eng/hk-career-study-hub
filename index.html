@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>川港生就业升学资源导航站</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">四川高校香港学生联合会 · 就业升学部原型</p>
+        <h1>川港生就业升学资源导航站</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="resetBtn" title="重置筛选">↺</button>
+        <button class="primary-button ghost" id="demoBtn">动态演示</button>
+        <button class="primary-button" id="exportBtn">导出当前清单</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <aside class="filters">
+        <div class="section-title">
+          <span>筛选条件</span>
+          <strong id="resultCount">0</strong>
+        </div>
+
+        <label>关键词<input id="searchInput" type="search" placeholder="搜索项目、地区、政策..." /></label>
+        <label>
+          资源类型
+          <select id="typeFilter">
+            <option value="all">全部</option>
+            <option value="internship">实习资讯</option>
+            <option value="employment">就业资讯</option>
+            <option value="study">升学分享</option>
+            <option value="activity">活动资讯</option>
+          </select>
+        </label>
+        <label>地区<select id="regionFilter"><option value="all">全部地区</option></select></label>
+        <label>行业 / 主题<select id="categoryFilter"><option value="all">全部行业与主题</option></select></label>
+        <label>适合阶段<select id="stageFilter"><option value="all">全部阶段</option></select></label>
+
+        <div class="checkbox-row">
+          <input id="housingOnly" type="checkbox" />
+          <label for="housingOnly">只看含住宿/明确支持住宿</label>
+        </div>
+        <div class="checkbox-row">
+          <input id="fundedOnly" type="checkbox" />
+          <label for="fundedOnly">只看含资助/津贴</label>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <section class="summary-strip">
+          <div><span id="openCount">0</span><p>实习资讯</p></div>
+          <div><span id="fundedCount">0</span><p>就业资讯</p></div>
+          <div><span id="housingCount">0</span><p>升学分享</p></div>
+          <div><span id="studyCount">0</span><p>活动资讯</p></div>
+        </section>
+
+        <section class="tabs" aria-label="资源视图">
+          <button class="tab active" data-view="cards">机会卡片</button>
+          <button class="tab" data-view="calendar">时间节点</button>
+          <button class="tab" data-view="resume">简历工具区</button>
+          <button class="tab" data-view="xiaohongshu">小红书升学仪表盘</button>
+          <button class="tab" data-view="pipeline">运营看板</button>
+        </section>
+
+        <section id="cardsView" class="view active"><div id="cards" class="cards"></div></section>
+        <section id="calendarView" class="view"><div class="timeline" id="timeline"></div></section>
+
+        <section id="resumeView" class="view">
+          <div class="resume-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">RESUME TOOLKIT</p>
+                  <h2>简历工具区</h2>
+                </div>
+                <button class="primary-button small" id="copyChecklistBtn">复制检查清单</button>
+              </div>
+              <div class="template-grid" id="resumeTemplates"></div>
+            </section>
+            <section class="panel">
+              <p class="panel-kicker">APPOINTMENT</p>
+              <h2>简历修改预约</h2>
+              <div class="form-preview">
+                <label>目标方向<select><option>暑期实习</option><option>香港硕士申请</option><option>央国企/政务项目</option><option>技术岗/科创企业</option></select></label>
+                <label>当前阶段<select><option>初稿完成</option><option>需要从零梳理</option><option>已投递但反馈不佳</option></select></label>
+                <label>希望获得帮助<input placeholder="例如：帮我改技术项目表述" /></label>
+                <button class="primary-button full">提交预约示例</button>
+              </div>
+            </section>
+            <section class="panel">
+              <p class="panel-kicker">CHECKLIST</p>
+              <h2>港生简历检查清单</h2>
+              <ul class="checklist" id="resumeChecklist"></ul>
+            </section>
+          </div>
+        </section>
+
+        <section id="xiaohongshuView" class="view">
+          <div class="dashboard">
+            <section class="panel wide">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">XIAOHONGSHU STUDY DASHBOARD</p>
+                  <h2>小红书升学仪表盘</h2>
+                </div>
+                <div class="metric-line">
+                  <span>收藏率目标 ≥ 12%</span>
+                  <span>每周 2 篇</span>
+                </div>
+              </div>
+              <div class="idea-table" id="ideaTable"></div>
+            </section>
+            <section class="panel">
+              <p class="panel-kicker">CONTENT FUNNEL</p>
+              <h2>升学内容转化漏斗</h2>
+              <div class="funnel">
+                <div><strong>选题</strong><span>政策/申请/经验</span></div>
+                <div><strong>推文</strong><span>标题 + 封面 + 清单</span></div>
+                <div><strong>收藏</strong><span>资料包/模板入口</span></div>
+                <div><strong>咨询</strong><span>简历/升学答疑</span></div>
+              </div>
+            </section>
+            <section class="panel">
+              <p class="panel-kicker">REVIEW</p>
+              <h2>复盘字段</h2>
+              <ul class="checklist">
+                <li>标题是否对应一个明确痛点</li>
+                <li>封面是否能在 3 秒内读懂</li>
+                <li>正文是否有时间线/清单/模板</li>
+                <li>结尾是否有咨询或资料入口</li>
+                <li>是否记录阅读、收藏、评论和转发</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <section id="pipelineView" class="view">
+          <div class="board">
+            <div><h2>资料收集</h2><ul><li>政府及高校官网</li><li>香港社团与青年组织</li><li>企业招聘与暑期计划</li></ul></div>
+            <div><h2>内容加工</h2><ul><li>提炼报名时间、地区、资助、住宿</li><li>转成小红书标题与封面关键词</li><li>标注港生申请注意事项</li></ul></div>
+            <div><h2>服务转化</h2><ul><li>推文收藏与咨询入口</li><li>简历修改预约</li><li>学长学姐经验分享</li></ul></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <section class="modal" id="detailModal" aria-hidden="true">
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <article class="modal-panel">
+        <button class="icon-button modal-close" id="modalCloseBtn" title="关闭">×</button>
+        <p class="panel-kicker" id="modalType">DETAIL</p>
+        <h2 id="modalTitle"></h2>
+        <div class="detail-grid">
+          <div><span>截止时间</span><strong id="modalDeadline"></strong></div>
+          <div><span>地区</span><strong id="modalRegion"></strong></div>
+          <div><span>适合阶段</span><strong id="modalStage"></strong></div>
+          <div><span>资助/住宿</span><strong id="modalSupport"></strong></div>
+        </div>
+        <h3>要求与备注</h3>
+        <p id="modalRequirement"></p>
+        <h3>运营提示</h3>
+        <p id="modalNote"></p>
+        <a class="primary-button modal-link" id="modalLink" target="_blank" rel="noreferrer">查看原文</a>
+      </article>
+    </section>
+
+    <section class="demo-stage" id="demoStage" aria-hidden="true">
+      <div class="demo-controls">
+        <span id="demoStepLabel">01 / 06</span>
+        <button class="icon-button" id="prevDemoBtn" title="上一页">‹</button>
+        <button class="icon-button" id="nextDemoBtn" title="下一页">›</button>
+        <button class="icon-button" id="closeDemoBtn" title="关闭">×</button>
+      </div>
+
+      <article class="demo-slide active">
+        <p class="demo-kicker">就业升学部 · 理工科原型</p>
+        <h2>把分散机会，整理成港生看得懂、找得到、用得上的导航系统。</h2>
+        <div class="demo-orbit">
+          <span>实习计划</span>
+          <span>升学资料</span>
+          <span>简历支持</span>
+          <span>内容复盘</span>
+        </div>
+      </article>
+
+      <article class="demo-slide">
+        <p class="demo-kicker">机会库</p>
+        <h2>不同地区、行业、资助和住宿条件，用筛选器一次讲清楚。</h2>
+        <div class="demo-cards">
+          <div><strong>成都</strong><span>政务 / 科创</span></div>
+          <div><strong>深圳</strong><span>大湾区实习</span></div>
+          <div><strong>香港</strong><span>暑期企业项目</span></div>
+        </div>
+      </article>
+
+      <article class="demo-slide">
+        <p class="demo-kicker">升学库</p>
+        <h2>把“政策、申请、奖学金、经验”拆成可持续更新的资料模块。</h2>
+        <div class="demo-timeline">
+          <span>考研/保研</span>
+          <span>香港硕士</span>
+          <span>港澳台政策</span>
+          <span>学长学姐经验</span>
+        </div>
+      </article>
+
+      <article class="demo-slide">
+        <p class="demo-kicker">简历工具区</p>
+        <h2>不只发模板，而是把简历修改变成可预约、可检查、可复用的服务。</h2>
+        <div class="demo-list">
+          <span>技术岗简历</span>
+          <span>政务项目简历</span>
+          <span>香港硕士 CV</span>
+          <span>港生检查清单</span>
+        </div>
+      </article>
+
+      <article class="demo-slide">
+        <p class="demo-kicker">小红书仪表盘</p>
+        <h2>阅读量低的问题，用选题、标题、收藏率和转化入口来复盘。</h2>
+        <div class="demo-bars">
+          <span style="--h: 72%">时间线</span>
+          <span style="--h: 54%">政策问答</span>
+          <span style="--h: 84%">简历模板</span>
+          <span style="--h: 63%">奖学金日历</span>
+        </div>
+      </article>
+
+      <article class="demo-slide">
+        <p class="demo-kicker">运营闭环</p>
+        <h2>我的目标：让就业升学部从“临时发内容”，变成“稳定服务系统”。</h2>
+        <div class="demo-flow">
+          <span>收集</span>
+          <span>整理</span>
+          <span>发布</span>
+          <span>咨询</span>
+          <span>复盘</span>
+        </div>
+      </article>
+    </section>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
